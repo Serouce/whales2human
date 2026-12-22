@@ -851,6 +851,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#689](https://github.com/DenisSergeevitch/whales2human/pull/689). No discovery changed. [T-689 Last other role](theories/failed/last-voice.md) found no gain from the final gap ratio on six previously examined dates.*
 
+*Reviewed 2026-12-21 in [#96](https://github.com/DenisSergeevitch/whales2human/pull/96). No discovery changed. The [five-click pitch test](theories/failed/pitch-cycles.md) missed its 5% threshold on seven days. The separate recording had no eligible fast opening.*
+
 *Reviewed 2026-12-21 in [#690](https://github.com/DenisSergeevitch/whales2human/pull/690). No discovery changed. The [matched donor histories](theories/current/donorpairs.md) test supports an archival comparison on reused calls. Clan assignment can itself depend on timing. Independent confirmation remains open.*
 
 *Reviewed 2026-12-21 in [#692](https://github.com/DenisSergeevitch/whales2human/pull/692). No discovery changed. The [spectral change location](theories/current/hinge.md) test missed the five-point margin and lost to shortest-gap placement. The change was supplied in advance.*

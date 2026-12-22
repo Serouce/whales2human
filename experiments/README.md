@@ -16438,6 +16438,32 @@ Each case gives tag, CSV rows for B, A and next (header 1), ten
 history features in report order (times in seconds), ratio, next role
 category, focal check flag and the last three probabilities in that order.
 
+## Pitch cycles
+
+[T01 result and exclusions](../theories/failed/pitch-cycles.md) · [Frozen plan](pitch-cycles-plan.md) · [Python replay](pitch_cycles.py)
+
+Use Python 3.11 with NumPy and SciPy. From [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture) download the following processed files into `$D/S06` outside the clone. The script checks all input hashes before using each file. Leave the original bytes intact. The manual step is selecting the files in the archive. There is no manual relabeling.
+
+| Stage | Files |
+| --- | --- |
+| Development | `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`, `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090bprh10.mat` |
+| Separate date, now scored | `sw16_103aprh10.mat` |
+
+From the clone root, use the [Assayag et al. S19A table](../SOURCES.md#s19a-retagged-deployment) and the versions tested with Python 3.11.9.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -m venv "$D/venv"
+"$D/venv/bin/python" -m pip install numpy==1.26.4 scipy==1.16.2
+"$D/venv/bin/python" -I experiments/pitch_cycles.py "$D/retag.csv" "$D/S06" --details --transfer
+```
+
+Omit `--transfer` for development alone. Expect **377** forecasts, 70 fast and 194 worse with tempo. Date-balanced mean squared error goes from **0.05627317 to 0.05558401**. Whole-date flips give 20/128, within-tag shifts 37/999 and two-minute shifts 42/999. The full fast slope is −0.06191525. On 12 April 2016 expect **27** forecasts, zero fast and 13 worse, with error 0.02966447 versus 0.02872545. This date cannot be reused as an unseen test.
+
+`--details` prints every scored S19A row (header is row one), tag tick in tenths of a second, tempo, pulse-spacing and prior-trend flags, observed R, both predictions and whether the extra feature hurt. Without this switch the replay still prints exclusions and the date, rotation and sensitivity results. `truncated` counts incomplete click lists across all marks and overlaps the exclusion counts. To check the separate day's missing contrast, sum ICI1–ICI4 on the nonfocal five-or-more-click rows of sw103a. Only row 3115 falls under 0.5 seconds. Round its fifth arrival plus 20 ms up to a tag tick and compare with retained row 3113.
+
 ## Matched donor areas and years
 
 [T-690 plan](donorpairs-plan.md) · [Report](../theories/current/donorpairs.md).
