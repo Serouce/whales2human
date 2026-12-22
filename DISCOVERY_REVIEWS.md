@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-21 in [#193](https://github.com/DenisSergeevitch/whales2human/pull/193). The [per-clan length split](discoveries/closing-clan-ceiling.md) of the 129 matched cases gives PALI 9/9 vs 9.00 and SH 5/9 vs 1.00 on ≥12-click forecasts. The SH excess includes +2 on 2007-10-11 and 2008-09-23 and −1 on 2013-05-22. That split describes these samples and does not establish the cause of the clan difference. Launch and #46 counts unchanged.*
+
 *Reviewed 2026-12-21 in [#221](https://github.com/DenisSergeevitch/whales2human/pull/221). The [W03 cutoff check](discoveries/paired-starts-robustness.md) finds the largest joint lag is 235.8 ms. The exact 3/4 vs 0/15 split holds at 240 ms and 250 ms. Wider cutoffs keep all three joint events near and dilute the near fraction. W03 remains a timing bound in selected cases.*
 
 *Reviewed 2026-12-20 in [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34). No discovery changed. A [tempo-following test](theories/failed/rubato-following.md) (T-34) did not detect an advantage for the heard coda over the other voice's later coda on six Dominica dates; weak or mutual following is still possible. Its run on the 2023 birth encounter is a [descriptive check on annotation lanes](theories/failed/rubato-following.md#descriptive-check-on-annotation-roles-the-2023-birth-encounter), not a replication: `SegmentWhale` is rebuilt from timing, not caller identity. None of the four [launch findings](LOG.md#launch) changes.*

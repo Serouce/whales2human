@@ -972,6 +972,31 @@ line sums signed differences. `--audit` separately prints the overlapping
 S19A lines for the two hits and one counterexample including available
 prior codas. Expect eleven unique matches with agreeing focal flags.
 
+## W01 clan ceiling
+
+[Plan](w01-clan-ceiling-plan.md) · [analysis](w01_clan_ceiling.py) · [independent check](w01_clan_ceiling_check.py) · [result](../discoveries/closing-clan-ceiling.md).
+[T-193](https://github.com/DenisSergeevitch/whales2human/pull/193) splits the
+[W01](../discoveries/closing.md) clan matched rows (#46) by forecast length.
+The W01 rule and launch matching are unchanged. Use
+[S02](../SOURCES.md#s02-pacific-codas) under the external `D`; SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w01_clan_ceiling.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --csv experiments/w01-clan-ceiling-by-date.csv --boot 10000 --seed 193
+python3 -I experiments/w01_clan_ceiling_check.py --pacific "$D/S02/pacific_coda_data.csv"
+```
+
+Expect `pooled guard PASS` (matched 123/129 vs 105.17; trivial O−E +15.1667, long
++2.6667). Per clan: PALI long 9/9 vs 9.00; SH long 5/9 vs 1.00, bootstrap CI
+[−1.00, +9.00]; RI `inconclusive` (1 long matched). Each clan's trivial+long
+reproduces its #46 total (PALI 84/84 vs 74.00, SH 13/17 vs 5.83, RI 17/18 vs
+17.00). The frozen script labels are point-estimate rules, not a causal claim.
+The check prints `OK: independent recount agrees on every decisive count.`
+(26 counts). The derived [per-date table](w01-clan-ceiling-by-date.csv) holds
+per-clan trivial/long matched counts and expectations. No manual steps; no
+source rows republished.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
